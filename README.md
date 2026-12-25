@@ -2,11 +2,16 @@
 
 App para iPad (PWA) de visitas, medições, orçamentos e assinaturas da Trama Studio, com backoffice para o gestor.
 
-Especificação funcional: [`docs/ESPECIFICACAO.md`](docs/ESPECIFICACAO.md).
+## Documentação
+
+- [Especificação funcional](docs/ESPECIFICACAO.md)
+- [Arquitetura técnica](docs/ARQUITETURA.md)
+- [Registo de decisões](docs/DECISOES.md)
+- [Roadmap](docs/ROADMAP.md)
 
 ## Stack
 
-React 19 · Vite · TypeScript · Tailwind · PWA (funciona offline) · Dexie (IndexedDB) · Supabase (Postgres, Auth, Storage) · Cloudflare Pages.
+React 19 · Vite · TypeScript · Tailwind · PWA (funciona offline) · Dexie (IndexedDB) · Supabase (Postgres, Auth, Storage) · Cloudflare Workers.
 
 ## Estrutura
 
@@ -30,15 +35,15 @@ src/paginas/admin/     Backoffice (só gestor)
 2. **Authentication → Sign In / Providers → Email**: desligar *Allow new users to sign up*. Só entra quem for convidado.
 3. **Authentication → Users → Add user → Create new user** com o teu email, uma palavra-passe e *Auto Confirm User* ligado. **O primeiro utilizador criado fica gestor**; os seguintes ficam técnicos.
 4. **Authentication → URL Configuration**:
-   - *Site URL*: o endereço do Cloudflare Pages (ex.: `https://trama-app.pages.dev`) ou, mais tarde, `https://app.tramastudio.pt`
+   - *Site URL*: o endereço do Cloudflare (`https://tramastudio.mangelott.workers.dev`) ou, mais tarde, `https://app.tramastudio.pt`
    - *Redirect URLs*: o mesmo endereço com `/**` e `http://localhost:5173/**`
 5. **Project Settings → API**: copiar a chave **anon / publishable**. É pública por natureza; a segurança está nas regras RLS. A chave `service_role` nunca vai para a app.
 
-### 2. Cloudflare Pages
+### 2. Cloudflare Workers
 
-1. **Workers & Pages → Create → Pages → Connect to Git** → repositório `mangelott/tramastudio`.
-2. Framework preset: **Vite** · Build command: `npm run build` · Output: `dist`.
-3. Variáveis de ambiente: `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`.
+1. **Workers & Pages → Create → Import a repository** → `mangelott/tramastudio`.
+2. Build command: `npm run build` · Deploy command: `npx wrangler deploy`. A pasta `dist` e o modo SPA estão em `wrangler.jsonc`.
+3. Variáveis de **build**: `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`. São lidas durante o build; depois de as mudar é preciso publicar de novo.
 4. Cada push para `main` publica automaticamente.
 
 ### 3. iPad
