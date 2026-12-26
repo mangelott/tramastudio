@@ -69,7 +69,10 @@ As fotografias são reduzidas a 1600 px (JPEG) e enviadas antes do respetivo reg
 
 - RLS ativo em todas as tabelas. As regras usam funções `security definer` com `search_path` vazio.
 - O técnico acede aos clientes que criou ou visita e às visitas que lhe estão atribuídas.
-- `assinaturas` e `consentimentos` só aceitam inserções. Um orçamento aceite fica congelado.
+- Contas novas entram como técnico inativo; o gestor ativa-as. Só o primeiro utilizador entra ativo, como gestor.
+- `assinaturas` e `consentimentos` só aceitam inserções: a sincronização deve enviá-las com `ignoreDuplicates`.
+- Orçamento e documento ficam fechados após a assinatura. Ordem de envio obrigatória: orçamento → linhas → documento → assinatura → orçamento `aceite`.
+- O número do orçamento é atribuído só pela base de dados. Reenviar um registo não gasta números.
 - *Buckets* privados; os ficheiros abrem com links temporários (1 hora).
 - Só a chave `anon` vai para o cliente. Registos públicos têm de estar desligados no Supabase.
 - Terminar sessão apaga a base local e avisa se houver alterações por enviar.
@@ -79,7 +82,7 @@ As fotografias são reduzidas a 1600 px (JPEG) e enviadas antes do respetivo reg
 
 - **Produção:** push para `main` → Workers Builds → `tramastudio.mangelott.workers.dev`. Domínio previsto: `app.tramastudio.pt`.
 - **Base de dados:** migrações aplicadas à mão, por ordem, no SQL Editor.
-- Não há ambiente de testes nem CI (ver roadmap).
+- Testes de permissões: `npm run test:bd`, num Postgres local. Não há ambiente de testes nem CI (ver roadmap).
 
 ## 7. Limites conhecidos
 

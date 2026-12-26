@@ -34,7 +34,8 @@ export function Utilizadores() {
       <div className="cartao mb-6 max-w-3xl text-[14px] text-cinza">
         <div className="sobrancelha mb-2">Convidar um novo utilizador</div>
         No Supabase: <b>Authentication → Users → Invite user</b>, com o email da pessoa. Ela recebe um link para
-        definir a palavra-passe e aparece aqui como <b>técnico</b>. Nesta fase o convite faz-se no Supabase; mais
+        definir a palavra-passe e aparece aqui como <b>técnico</b>, inativo. Só entra na app depois de a ativar nesta
+        lista. Nesta fase o convite faz-se no Supabase; mais
         tarde passa a ser feito aqui.
       </div>
       <Erro>{erro}</Erro>
@@ -64,7 +65,7 @@ export function Utilizadores() {
                   </td>
                   <td className="px-4 py-3">
                     <button className={p.ativo ? 'btn-perigo min-h-10' : 'btn-sec min-h-10'} onClick={() => alterar(p, { ativo: !p.ativo })}>
-                      {p.ativo ? 'Desativar' : 'Reativar'}
+                      {p.ativo ? 'Desativar' : 'Ativar'}
                     </button>
                   </td>
                 </tr>

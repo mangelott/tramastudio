@@ -13,9 +13,12 @@
 | 9 | 2026-10 | Todas as maquetes aprovadas antes do código | Mudar uma maquete custa menos do que mudar código |
 | 10 | 2026-10 | Cloudflare **Workers** em vez de Pages; SPA em `wrangler.jsonc`, sem `_redirects` | O projeto foi criado como Worker; `_redirects` causava um ciclo infinito |
 | 11 | 2026-10 | Símbolo oficial em Bronze plano `#B0865A` e símbolo compacto para tamanhos pequenos | Refinamentos de marca aprovados |
+| 12 | 2026-12 | Contas novas inativas até o gestor as ativar | Ter conta não chega para ter acesso |
+| 13 | 2026-12 | Aceitação só com assinatura, também para o gestor; correções anulam o documento | Coerência entre o que o cliente assinou e o que fica registado |
 
 ## Em aberto
 
+- Limite de desconto que um técnico pode dar sem o gestor.
 - Valores reais: fatores de franzido, folgas, preços de venda e custos.
 - Condições de pagamento (faseamento) e textos legais do orçamento.
 - NIF, telefone, IBAN e número MB WAY para os documentos.

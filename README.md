@@ -32,8 +32,9 @@ src/paginas/admin/     Backoffice (só gestor)
    - `supabase/migrations/20261001000000_esquema_inicial.sql`
    - `supabase/migrations/20261001000100_storage.sql`
    - `supabase/migrations/20261002000000_visita_obra_e_janelas.sql` (fase 2: dados da obra e escolhas por janela)
+   - `supabase/migrations/20261226000000_permissoes_e_numeracao.sql` (permissões, aceitação e numeração)
 2. **Authentication → Sign In / Providers → Email**: desligar *Allow new users to sign up*. Só entra quem for convidado.
-3. **Authentication → Users → Add user → Create new user** com o teu email, uma palavra-passe e *Auto Confirm User* ligado. **O primeiro utilizador criado fica gestor**; os seguintes ficam técnicos.
+3. **Authentication → Users → Add user → Create new user** com o teu email, uma palavra-passe e *Auto Confirm User* ligado. **O primeiro utilizador criado fica gestor**; os seguintes ficam técnicos **inativos**, até o gestor os ativar.
 4. **Authentication → URL Configuration**:
    - *Site URL*: o endereço do Cloudflare (`https://tramastudio.mangelott.workers.dev`) ou, mais tarde, `https://app.tramastudio.pt`
    - *Redirect URLs*: o mesmo endereço com `/**` e `http://localhost:5173/**`
@@ -57,6 +58,7 @@ cp .env.example .env.local   # preencher a chave anon
 npm install
 npm run dev                  # http://localhost:5173
 npm test                     # testes do motor de cálculo
+npm run test:bd              # testes de permissões; precisa de um Postgres LOCAL (PGHOST, PGPORT, PGUSER)
 ```
 
 ## Perfis
@@ -64,4 +66,4 @@ npm test                     # testes do motor de cálculo
 - **Gestor**: tudo, incluindo custos, margens, catálogo, parâmetros e utilizadores (`/admin`).
 - **Técnico**: só os seus clientes e visitas e o catálogo com preços de venda. Não vê custos, fornecedores nem margens. As regras estão na base de dados, não apenas no ecrã.
 
-Convidar técnicos: Supabase → Authentication → Users → **Invite user**. Atribuir o perfil em Backoffice → Utilizadores.
+Convidar técnicos: Supabase → Authentication → Users → **Invite user**. A conta entra inativa: ativar e atribuir o perfil em Backoffice → Utilizadores.

@@ -1,6 +1,6 @@
 # Roadmap
 
-Atualizado em 2026-12-25.
+Atualizado em 2026-12-26.
 
 ## Estado
 
@@ -18,12 +18,13 @@ Atualizado em 2026-12-25.
 
 ## Antes da fase 3
 
-- [ ] Confirmar que o projeto Supabase está ativo e que as três migrações foram aplicadas.
-- [ ] Corrigir a criação de clientes por técnicos: o `upsert` é recusado pela política de leitura de `clientes`.
-- [ ] Corrigir a numeração de orçamentos: cada `upsert` repetido gasta um número e deixa falhas na sequência.
-- [ ] Rever as políticas de orçamentos e documentos.
-- [ ] Testes de RLS automáticos (gestor e técnico) e CI: testes, build e auditoria de dependências.
-- [ ] Atualizar dependências (`react-router`, `vite`).
+- [ ] Confirmar no Supabase que as três primeiras migrações foram aplicadas e correr `20261226000000_permissoes_e_numeracao.sql`.
+- [x] Corrigir a criação de clientes por técnicos.
+- [x] Corrigir a numeração de orçamentos.
+- [x] Rever as políticas de orçamentos e documentos.
+- [x] Testes de permissões (gestor e técnico): `npm run test:bd`.
+- [ ] CI: testes, build e auditoria de dependências.
+- [x] Atualizar dependências com avisos de segurança.
 - [ ] Cabeçalhos de segurança em `public/_headers` (CSP, `frame-ancestors`, `Referrer-Policy`).
 - [ ] Teste completo de uma visita no iPad, incluindo sem rede.
 

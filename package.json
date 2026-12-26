@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:bd": "supabase/testes/correr.sh",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
