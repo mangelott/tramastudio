@@ -71,6 +71,12 @@ Assinatura eletrónica simples, sem código por email ou SMS. Cada assinatura gu
 
 Registos de assinatura não podem ser alterados nem apagados, nem pelo gestor.
 
+A base de dados impõe ainda que:
+
+- um orçamento só passa a aceite com um documento assinado e com totais que correspondem às linhas;
+- depois da assinatura, o orçamento, as linhas e o PDF ficam fechados. Para corrigir, o gestor anula o documento;
+- o *hash* da assinatura é igual ao do documento registado.
+
 ## 6. Proteção de dados (RGPD)
 
 | Documento | Obrigatório? | Base legal |
@@ -125,7 +131,7 @@ O total soma as janelas, aplica o desconto e o IVA (23 %). O backoffice avisa qu
 | PDF | pdf-lib, gerado no iPad |
 | Assinatura | signature_pad |
 | Email | Resend, chamado por uma Edge Function |
-| Alojamento | Cloudflare Pages, deploy automático a partir do GitHub |
+| Alojamento | Cloudflare Workers (*static assets*), deploy automático a partir do GitHub |
 
 ## 9. Fases
 
